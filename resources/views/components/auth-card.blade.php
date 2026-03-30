@@ -7,7 +7,7 @@
                 <div class="card p-5">
 
                     <div class="text-center p-3">
-                        <img src="assets/images/logo.png" alt="Notes logo">
+                        <img src={{ asset('assets/images/logo.png') }} alt="Notes logo">
                     </div>
 
                     <div class="row justify-content-center">
