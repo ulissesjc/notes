@@ -23,7 +23,12 @@ class NoteController extends Controller
      */
     public function create()
     {
-        return view('notes.create');
+        return view('notes.form', [
+            'function' => 'NOVA',
+            'action' => route('note.store'),
+            'method' => 'POST',
+            'note' => new Note()
+        ]);
     }
 
     /**
@@ -40,34 +45,37 @@ class NoteController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Note $note)
     {
-        //
+        return view('notes.form', [
+            'function' => 'EDITAR',
+            'action' => route('note.update', $note),
+            'method' => 'PUT',
+            'note' => $note
+        ]);
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(NoteRequest $request, Note $note)
     {
-        //
+        $data = $request->validated();
+
+        $note->update($data);
+
+        return redirect()->route('home');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Note $note)
     {
-        //
+        $note->delete();
+
+        return redirect()->route('home');
     }
 }

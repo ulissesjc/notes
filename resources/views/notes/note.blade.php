@@ -21,11 +21,15 @@
                 </div>
 
                 <div class="col text-end">
-                    <a href="#" class="btn btn-outline-secondary btn-sm mx-1"><i class="fa-regular fa-pen-to-square"></i></a>
-                    <a href="#" class="btn btn-outline-danger btn-sm mx-1"><i class="fa-regular fa-trash-can"></i></a>
+                    <a href="{{ route('note.edit', $note) }}" class="btn btn-outline-secondary btn-sm mx-1"><i class="fa-regular fa-pen-to-square"></i></a>
+                    <button class="btn btn-outline-danger btn-sm mx-1" data-bs-toggle="modal" data-bs-target="#modal-{{ $note->id }}">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
                 </div>
             </div>
             <p class="text-secondary">{{ $note->text }}</p>
         </div>
     </div>
 </div>
+
+@include('notes.delete-modal', compact('note'))

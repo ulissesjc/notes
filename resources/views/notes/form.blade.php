@@ -8,7 +8,7 @@
 
                 <div class="row">
                     <div class="col">
-                        <p class="display-6 mb-0">NOVA NOTA</p>
+                        <p class="display-6 mb-0">{{ $function }} NOTA</p>
                     </div>
                     <div class="col text-end">
                         <a href="{{ route('home') }}" class="btn btn-outline-danger">
@@ -17,18 +17,19 @@
                     </div>
                 </div>
 
-                <form action="{{ route('note.store') }}" method="post">
+                <form action="{{ $action }}" method= "post">
                     @csrf
+                    @method($method)
                     <div class="row mt-3">
                         <div class="col">
                             <div class="mb-3">
                                 <label class="form-label">Título</label>
-                                <input type="text" class="form-control bg-primary text-white" name="title" value="{{ old('title') }}">
+                                <input type="text" class="form-control bg-primary text-white" name="title" value="{{ old('title', $note->title) }}">
                                 <x-form-error name="title" />
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Texto</label>
-                                <textarea class="form-control bg-primary text-white" name="text" rows="5">{{ old('text') }}</textarea>
+                                <textarea class="form-control bg-primary text-white" name="text" rows="5">{{ old('text', $note->text) }}</textarea>
                                 <x-form-error name="text" />
                             </div>
                         </div>
