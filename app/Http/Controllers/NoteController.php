@@ -14,7 +14,7 @@ class NoteController extends Controller
      */
     public function index()
     {
-        $notes = Auth::user()->notes;
+        $notes = Auth::user()->notes()->paginate(5);
         return view('home', compact('notes'));
     }
 

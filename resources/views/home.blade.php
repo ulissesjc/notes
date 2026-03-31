@@ -22,6 +22,14 @@
                         <i class="fa-regular fa-pen-to-square me-2"></i>Nova Nota
                     </a>
                 </div>
+
+                @foreach ($notes as $note)
+                    @include('notes.note')
+                @endforeach
+
+                <div class="mt-3">
+                    {{ $notes->links() }}
+                </div>
             @endif
         </div>
     </div>
