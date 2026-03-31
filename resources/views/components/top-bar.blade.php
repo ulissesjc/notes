@@ -10,9 +10,12 @@
     <div class="col">
         <div class="d-flex justify-content-end align-items-center">
             <span class="me-3"><i class="fa-solid fa-user-circle fa-lg text-secondary me-3"></i>username</span>
-            <a href="#" class="btn btn-outline-secondary px-3">
-                Logout<i class="fa-solid fa-arrow-right-from-bracket ms-2"></i>
-            </a>
+            <form action="{{ route('logout') }}" method="post">
+                @csrf
+                <button type="submit" class="btn btn-outline-secondary px-3">
+                    Logout<i class="fa-solid fa-arrow-right-from-bracket ms-2"></i>
+                </button>
+            </form>
         </div>
     </div>
 </div>

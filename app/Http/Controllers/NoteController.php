@@ -13,7 +13,6 @@ class NoteController extends Controller
     public function index()
     {
         $notes = Auth::user()->notes;
-        dd($notes);
         return view('home', compact('notes'));
     }
 
