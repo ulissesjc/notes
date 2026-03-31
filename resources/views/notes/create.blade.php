@@ -28,8 +28,8 @@
                             </div>
                             <div class="mb-3">
                                 <label class="form-label">Texto</label>
-                                <textarea class="form-control bg-primary text-white" name="note" rows="5">{{ old('note') }}</textarea>
-                                <x-form-error name="note" />
+                                <textarea class="form-control bg-primary text-white" name="text" rows="5">{{ old('text') }}</textarea>
+                                <x-form-error name="text" />
                             </div>
                         </div>
                     </div>
