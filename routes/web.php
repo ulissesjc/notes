@@ -8,6 +8,8 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth')->group(function () {
     Route::get('/', [NoteController::class, 'index'])->name('home');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::get('/note/create', [NoteController::class, 'create'])->name('note.create');
 });
 
 Route::middleware('guest')->group(function () {

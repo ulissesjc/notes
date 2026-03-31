@@ -9,7 +9,7 @@
     </div>
     <div class="col">
         <div class="d-flex justify-content-end align-items-center">
-            <span class="me-3"><i class="fa-solid fa-user-circle fa-lg text-secondary me-3"></i>username</span>
+            <span class="me-3"><i class="fa-solid fa-user-circle fa-lg text-secondary me-3"></i>{{ auth()->user()->email  }}</span>
             <form action="{{ route('logout') }}" method="post">
                 @csrf
                 <button type="submit" class="btn btn-outline-secondary px-3">
