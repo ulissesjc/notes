@@ -10,6 +10,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/note/create', [NoteController::class, 'create'])->name('note.create');
+    Route::post('/note/store', [NoteController::class, 'store'])->name('note.store');
 });
 
 Route::middleware('guest')->group(function () {

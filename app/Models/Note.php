@@ -8,10 +8,11 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Note extends Model
 {
     protected $fillable = [
+        'user_id',
         'title',
         'text'
     ];
-    
+
     public function users(): BelongsTo
     {
         return $this->belongsTo(User::class);

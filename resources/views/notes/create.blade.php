@@ -17,7 +17,7 @@
                     </div>
                 </div>
 
-                <form action="#" method="post">
+                <form action="{{ route('note.store') }}" method="post">
                     @csrf
                     <div class="row mt-3">
                         <div class="col">
