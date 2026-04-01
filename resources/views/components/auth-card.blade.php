@@ -12,7 +12,7 @@
 
                     <div class="row justify-content-center">
                         <div class="col-md-10 col-12">
-                            <form action="{{ $action }}" method="post">
+                            <form action="{{ $action }}" method="post" novalidate>
                                 @csrf
                                 <div class="mb-3">
                                     <label for="email" class="form-label">E-mail</label>

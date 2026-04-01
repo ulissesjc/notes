@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreUserRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
@@ -23,8 +24,12 @@ class UserController extends Controller
     {
         $data = $request->validated();
 
-        User::create($data);
+        $user = User::create($data);
 
-        return redirect()->route('home');
+        Auth::login($user);
+
+        return redirect()
+            ->route('home')
+            ->with('success', 'Conta cadastrada com sucesso!');
     }
 }

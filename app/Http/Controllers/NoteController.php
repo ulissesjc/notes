@@ -41,7 +41,9 @@ class NoteController extends Controller
 
         Note::create($data);
 
-        return redirect()->route('home');
+        return redirect()
+            ->route('home')
+            ->with('success', 'Nota cadastrada com sucesso!');
     }
 
     /**
@@ -66,7 +68,9 @@ class NoteController extends Controller
 
         $note->update($data);
 
-        return redirect()->route('home');
+        return redirect()
+            ->route('home')
+            ->with('success', 'Nota atualizada com sucesso!');
     }
 
     /**
@@ -76,6 +80,8 @@ class NoteController extends Controller
     {
         $note->delete();
 
-        return redirect()->route('home');
+        return redirect()
+            ->route('home')
+            ->with('success', 'Nota removida com sucesso!');
     }
 }

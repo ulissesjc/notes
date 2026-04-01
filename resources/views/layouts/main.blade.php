@@ -10,8 +10,17 @@
 </head>
 <body>
 
+    @include('components.toast')
     @yield('content')
 
     <script src= {{ asset('assets/bootstrap/bootstrap.bundle.min.js') }}></script>
+
+    @if(session('success') || session('error'))
+        <script>
+            setTimeout(() => {
+                document.querySelector('.toast').classList.remove('show')
+            }, 3000)
+        </script>
+    @endif
 </body>
 </html>
