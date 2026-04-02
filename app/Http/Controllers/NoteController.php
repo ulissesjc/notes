@@ -9,14 +9,14 @@ use Illuminate\Support\Facades\Auth;
 
 class NoteController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        $notes = Auth::user()->notes()->paginate(5);
-        return view('home', compact('notes'));
-    }
+        /**
+         * Display a listing of the resource.
+         */
+        public function index()
+        {
+            $notes = Auth::user()->notes()->paginate(5);
+            return view('home', compact('notes'));
+        }
 
     /**
      * Show the form for creating a new resource.
