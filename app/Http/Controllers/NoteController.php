@@ -4,11 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\NoteRequest;
 use App\Models\Note;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 class NoteController extends Controller
 {
+        use AuthorizesRequests;
         /**
          * Display a listing of the resource.
          */
@@ -64,6 +66,8 @@ class NoteController extends Controller
      */
     public function update(NoteRequest $request, Note $note)
     {
+        $this->authorize('update', $note);
+
         $data = $request->validated();
 
         $note->update($data);
@@ -78,6 +82,8 @@ class NoteController extends Controller
      */
     public function destroy(Note $note)
     {
+        $this->authorize('delete', $note);
+
         $note->delete();
 
         return redirect()
