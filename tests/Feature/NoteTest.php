@@ -222,4 +222,27 @@ class NoteTest extends TestCase
 
         $response->assertSessionHasErrors('text');
     }
+
+        public function test_user_cannot_edit_another_users_note()
+    {
+        $otherUser = User::factory()->create();
+        $note = Note::factory()->create(['user_id' => $otherUser->id]);
+
+        $response = $this->actingAs($this->user)->put("note/update/{$note->id}", [
+            'title' => 'Tentando editar',
+            'text' => 'Texto malicioso'
+        ]);
+
+        $response->assertStatus(403);
+    }
+
+    public function test_user_cannot_delete_another_users_note()
+    {
+        $otherUser = User::factory()->create();
+        $note = Note::factory()->create(['user_id' => $otherUser->id]);
+
+        $response = $this->actingAs($this->user)->delete("note/destroy/{$note->id}");
+
+        $response->assertStatus(403);
+    }
 }
