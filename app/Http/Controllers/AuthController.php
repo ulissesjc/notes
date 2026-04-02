@@ -8,11 +8,17 @@ use Illuminate\Support\Facades\Auth;
 
 class AuthController extends Controller
 {
-    public function index()
+    /**
+     * Display the login form.
+     */
+    public function showLoginForm()
     {
         return view('login');
     }
 
+    /**
+     * Handle an authentication attempt.
+     */
     public function loginAttempt(LoginRequest $request)
     {
         $credentials = $request->validated();
@@ -26,6 +32,10 @@ class AuthController extends Controller
         return back()->withInput()->with('error', 'Credenciais inválidas!');
     }
 
+
+    /**
+     * Log the user out of the application.
+     */
     public function logout(Request $request)
     {
         Auth::logout();

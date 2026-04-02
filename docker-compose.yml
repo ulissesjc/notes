@@ -1,0 +1,10 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    entrypoint: ["/bin/sh", "/var/www/html/docker/entrypoint.sh"]
+    ports:
+      - "8080:80"
+    volumes:
+      - ./docker/apache/000-default.conf:/etc/apache2/sites-enabled/000-default.conf

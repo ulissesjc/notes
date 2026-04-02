@@ -43,7 +43,7 @@ class AuthTest extends TestCase
         $response->assertSessionHas('error', 'Credenciais inválidas!');
         $this->assertGuest();
     }
-    
+
     public function test_user_cannot_login_with_wrong_password()
     {
         $response = $this->post('/login', [

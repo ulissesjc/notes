@@ -1,0 +1,8 @@
+services:
+  app:
+    volumes:
+      # Mapeia o código para edição em tempo real
+      - .:/var/www/html
+      - ./docker/apache/000-default.conf:/etc/apache2/sites-enabled/000-default.conf
+      # Persiste o banco SQLite
+      - ./database/database.sqlite:/var/www/html/database/database.sqlite
